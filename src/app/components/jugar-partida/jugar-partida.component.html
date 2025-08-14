@@ -1,0 +1,113 @@
+<div class="jugar-casino-bg min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+  <!-- Neon/gradient background -->
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="jugar-casino-neon jugar-casino-blue"></div>
+    <div class="jugar-casino-neon jugar-casino-purple"></div>
+    <div class="jugar-casino-neon jugar-casino-cyan"></div>
+  </div>
+  <div class="jugar-casino-card relative z-10 w-full max-w-3xl px-8 py-12 flex flex-col items-center">
+    <h2 class="jugar-casino-title mb-6">Mesa #{{partida?.id}}</h2>
+    <div *ngIf="!partida" class="jugar-casino-loading">Cargando mesa...</div>
+    <div *ngIf="partida">
+      <div class="flex flex-col md:flex-row md:justify-between w-full mb-8 gap-6">
+        <div class="flex flex-col items-center">
+          <span class="jugar-casino-label">Colores en juego</span>
+          <div class="flex flex-wrap gap-2 justify-center mt-2">
+            <ng-container *ngFor="let color of parseColores(partida.colores)">
+              <span class="jugar-casino-color-dot" [style.background]="getColorHex(color)"></span>
+            </ng-container>
+          </div>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="jugar-casino-label">Ultimo Color</span>
+          <div class="flex flex-wrap gap-2 justify-center mt-2">
+            <ng-container *ngIf="secuenciaActual.length > 0; else sinSecuencia">
+              <span class="jugar-casino-seq-dot"
+                    [style.background]="getColorHex(secuenciaActual[secuenciaActual.length-1])">
+              </span>
+            </ng-container>
+            <ng-template #sinSecuencia>
+              <span class="jugar-casino-emptyseq">Aún no hay secuencia</span>
+            </ng-template>
+          </div>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="jugar-casino-label">Estado</span>
+          <span class="jugar-casino-status"
+            [ngClass]="{
+              'jugar-casino-status-jugando': partida.estado === 'jugando',
+              'jugar-casino-status-terminado': partida.estado === 'terminado',
+              'jugar-casino-status-esperando': partida.estado === 'esperando'
+            }">
+            {{ partida.estado === 'jugando' ? 'En curso' : partida.estado === 'terminado' ? 'Finalizada' : 'Esperando rival...' }}
+          </span>
+        </div>
+      </div>
+      <div *ngIf="partida.estado === 'esperando'" class="jugar-casino-waiting">
+        <span>Esperando a otro jugador para comenzar...</span>
+        <svg class="animate-spin h-8 w-8 text-cyan-400 mt-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
+      </div>
+      <div *ngIf="partida.estado === 'jugando'">
+        <div *ngIf="esMiTurno(); else turnoRival">
+          <!-- Primer turno -->
+          <form *ngIf="secuenciaActual.length === 0; else turnoNormal" (ngSubmit)="jugarPrimerTurno()" #formJugar1="ngForm" class="jugar-casino-form">
+            <div class="jugar-casino-turn-label">Elige el primer color:</div>
+            <div class="flex flex-wrap gap-4 justify-center mt-2">
+              <button type="button"
+                *ngFor="let color of colores"
+                (click)="nuevoColor = color"
+                [ngStyle]="{'background': getColorHex(color), 'border': nuevoColor === color ? '4px solid #06b6d4' : '4px solid #23235b'}"
+                class="jugar-casino-color-btn"
+                [class.jugar-casino-color-btn-active]="nuevoColor === color">
+              </button>
+            </div>
+            <button type="submit" [disabled]="!nuevoColor" class="jugar-casino-btn mt-6">Enviar</button>
+          </form>
+          <!-- Turnos normales -->
+          <ng-template #turnoNormal>
+            <form (ngSubmit)="jugar()" #formJugar="ngForm" class="jugar-casino-form">
+              <div class="jugar-casino-turn-label">Repite la secuencia y añade un color:</div>
+              <div class="flex flex-wrap gap-2 justify-center mb-2 mt-2">
+                <ng-container *ngFor="let color of secuenciaInput; let i = index">
+                  <span class="jugar-casino-seq-dot jugar-casino-seq-edit"
+                        [style.background]="getColorHex(color)">
+                    <span class="jugar-casino-seq-remove" (click)="quitarColor(i)">×</span>
+                  </span>
+                </ng-container>
+              </div>
+              <div class="flex flex-wrap gap-4 justify-center mt-2">
+                <button type="button"
+                  *ngFor="let color of colores"
+                  (click)="agregarColor(color)"
+                  [ngStyle]="{'background': getColorHex(color), 'border': '4px solid #23235b'}"
+                  class="jugar-casino-color-btn">
+                </button>
+              </div>
+              <button type="submit" [disabled]="!puedeEnviarSecuencia()" class="jugar-casino-btn mt-6">Enviar</button>
+            </form>
+          </ng-template>
+        </div>
+        <ng-template #turnoRival>
+          <div class="jugar-casino-waiting">
+            <span>Turno del rival...</span>
+            <svg class="animate-spin h-7 w-7 text-cyan-400 mt-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
+          </div>
+        </ng-template>
+      </div>
+      <div *ngIf="partida.estado === 'terminado'" class="jugar-casino-end mt-8">
+        <div *ngIf="partida.ganador === user_id" class="jugar-casino-win">¡Victoria total!</div>
+        <div *ngIf="partida.ganador !== user_id" class="jugar-casino-lose">Derrota, ¡intenta de nuevo!</div>
+      </div>
+    </div>
+    <div *ngIf="mensaje" class="jugar-casino-msg mt-8">{{mensaje}}</div>
+    <div *ngIf="esMiTurno() && !perdi && !gane" class="temporizador">
+      <p>Tiempo restante: <strong>{{ tiempoRestante }}</strong> segundos</p>
+    </div>
+    <div *ngIf="perdi" class="mensaje-perdi">
+      <p>Perdiste la partida. Serás redirigido al lobby.</p>
+    </div>
+    <div *ngIf="gane" class="mensaje-gane">
+      <p>¡Ganaste la partida!</p>
+    </div>
+  </div>
+</div>

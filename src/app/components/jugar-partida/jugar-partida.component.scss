@@ -1,0 +1,309 @@
+.jugar-casino-bg {
+  background: linear-gradient(120deg, #181a2b 0%, #23235b 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  .jugar-casino-neon {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.45;
+    z-index: 1;
+    animation: jugar-casino-float 12s ease-in-out infinite alternate;
+  }
+  .jugar-casino-blue {
+    width: 500px; height: 500px; left: -160px; top: 8%;
+    background: radial-gradient(circle, #3b82f6 0%, #1e40af 80%);
+    animation-delay: 0s;
+  }
+  .jugar-casino-purple {
+    width: 350px; height: 350px; right: -100px; top: 55%;
+    background: radial-gradient(circle, #a21caf 0%, #6366f1 80%);
+    animation-delay: 2s;
+  }
+  .jugar-casino-cyan {
+    width: 300px; height: 300px; left: 60%; bottom: -100px; transform: translateX(-50%);
+    background: radial-gradient(circle, #38bdf8 0%, #6366f1 80%);
+    animation-delay: 4s;
+  }
+  @keyframes jugar-casino-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-50px) scale(1.07); }
+  }
+  .jugar-casino-card {
+    background: rgba(28, 30, 58, 0.93);
+    border-radius: 2.2rem;
+    box-shadow: 0 10px 48px 0 #6366f1cc, 0 2px 12px 0 #38bdf866;
+    border: 2.5px solid rgba(99, 102, 241, 0.18);
+    backdrop-filter: blur(16px);
+    transition: box-shadow 0.3s;
+    margin-top: 2rem;
+    align-items: center;
+    .jugar-casino-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      background: linear-gradient(90deg, #38bdf8 30%, #a21caf 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      text-shadow: 0 2px 24px #6366f1aa;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .jugar-casino-label {
+      color: #a5b4fc;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    .jugar-casino-color-dot {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      border: 3px solid #23235b;
+      box-shadow: 0 0 8px #6366f1aa;
+      display: inline-block;
+    }
+    .jugar-casino-seq-dot {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 10px #38bdf8cc;
+      display: inline-block;
+      position: relative;
+      margin-right: 0.2rem;
+      .jugar-casino-seq-last {
+        position: absolute;
+        bottom: -0.7rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0.7rem;
+        height: 0.7rem;
+        background: #38bdf8;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #38bdf8cc;
+        border: 2px solid #fff;
+      }
+    }
+    .jugar-casino-seq-edit {
+      cursor: pointer;
+      transition: transform 0.15s;
+      &:hover {
+        transform: scale(1.12);
+        box-shadow: 0 0 16px #a21cafcc;
+      }
+      .jugar-casino-seq-remove {
+        position: absolute;
+        top: -0.7rem;
+        right: -0.7rem;
+        background: #f43f5e;
+        color: #fff;
+        border-radius: 50%;
+        width: 1.2rem;
+        height: 1.2rem;
+        font-size: 1rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 0 8px #f43f5ecc;
+        border: 2px solid #fff;
+      }
+    }
+    .jugar-casino-status {
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 0.3rem 1.1rem;
+      border-radius: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+      text-shadow: 0 1px 8px #6366f1cc;
+      background: rgba(99, 102, 241, 0.13);
+      display: inline-block;
+      &.jugar-casino-status-jugando {
+        color: #38bdf8;
+        background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%);
+        box-shadow: 0 0 12px #38bdf888;
+      }
+      &.jugar-casino-status-terminado {
+        color: #f472b6;
+        background: linear-gradient(90deg, #f472b6 0%, #6366f1 100%);
+        box-shadow: 0 0 12px #f472b688;
+      }
+      &.jugar-casino-status-esperando {
+        color: #a5b4fc;
+        background: linear-gradient(90deg, #6366f1 0%, #23235b 100%);
+        box-shadow: 0 0 12px #6366f1aa;
+      }
+    }
+    .jugar-casino-btn {
+      background: linear-gradient(90deg, #38bdf8 0%, #a21caf 100%);
+      color: #fff;
+      border: none;
+      border-radius: 1.2rem;
+      padding: 0.9rem 2.2rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 24px #38bdf888, 0 2px 8px #6366f1aa;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+      outline: none;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      text-align: center;
+      display: inline-block;
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+    }
+    .jugar-casino-color-btn {
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #6366f1aa;
+      cursor: pointer;
+      transition: border 0.2s, box-shadow 0.2s, transform 0.15s;
+      outline: none;
+      border: 4px solid #23235b;
+      &.jugar-casino-color-btn-active, &:focus {
+        border: 4px solid #38bdf8 !important;
+        box-shadow: 0 0 16px #38bdf8cc;
+        transform: scale(1.08);
+      }
+    }
+    .jugar-casino-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+      .jugar-casino-turn-label {
+        color: #c7d2fe;
+        font-size: 1.13rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+    }
+    .jugar-casino-waiting {
+      color: #a5b4fc;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 1.5rem;
+      text-shadow: 0 1px 8px #6366f1cc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .jugar-casino-end {
+      text-align: center;
+      margin-top: 2rem;
+      .jugar-casino-win {
+        color: #38d99e;
+        font-size: 2rem;
+        font-weight: 900;
+        text-shadow: 0 0 16px #38d99ecc;
+        background: linear-gradient(90deg, #38d99e 0%, #6366f1 100%);
+        border-radius: 1.2rem;
+        padding: 1rem 2rem;
+        display: inline-block;
+        box-shadow: 0 0 24px #38d99e88;
+      }
+      .jugar-casino-lose {
+        color: #f472b6;
+        font-size: 2rem;
+        font-weight: 900;
+        text-shadow: 0 0 16px #f472b6cc;
+        background: linear-gradient(90deg, #f472b6 0%, #6366f1 100%);
+        border-radius: 1.2rem;
+        padding: 1rem 2rem;
+        display: inline-block;
+        box-shadow: 0 0 24px #f472b688;
+      }
+    }
+    .jugar-casino-msg {
+      color: #f472b6;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 1px 8px #6366f1cc;
+    }
+    .jugar-casino-loading {
+      color: #a5b4fc;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .jugar-casino-emptyseq {
+      color: #6366f1;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+  }
+}
+@media (max-width: 640px) {
+  .jugar-casino-card {
+    padding: 1.2rem 0.5rem;
+    border-radius: 1.1rem;
+    .jugar-casino-title {
+      font-size: 1.3rem;
+    }
+    .jugar-casino-btn {
+      font-size: 1rem;
+      padding: 0.6rem 1.1rem;
+    }
+  }
+}
+.temporizador {
+  margin: 1.5rem auto 0 auto;
+  padding: 0.75rem 1.5rem;
+  background: rgba(6, 182, 212, 0.12);
+  border: 2px solid #06b6d4;
+  border-radius: 1rem;
+  color: #06b6d4;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 0 12px #06b6d4aa;
+}
+
+.mensaje-perdi {
+  margin: 1.5rem auto 0 auto;
+  padding: 1rem 2rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 2px solid #ef4444;
+  border-radius: 1rem;
+  color: #ef4444;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 0 12px #ef4444aa;
+}
+
+.mensaje-gane {
+  margin: 1.5rem auto 0 auto;
+  padding: 1rem 2rem;
+  background: rgba(34, 197, 94, 0.12);
+  border: 2px solid #22c55e;
+  border-radius: 1rem;
+  color: #22c55e;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 0 12px #22c55eaa;
+}

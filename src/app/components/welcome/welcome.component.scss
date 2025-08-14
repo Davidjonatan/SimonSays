@@ -1,0 +1,155 @@
+.casino-bg {
+  background: linear-gradient(135deg, #181a2b 0%, #23235b 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+.casino-neon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  z-index: 1;
+  animation: casino-float 12s ease-in-out infinite alternate;
+}
+.casino-neon-blue {
+  width: 500px; height: 500px; left: -160px; top: 8%;
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 80%);
+  animation-delay: 0s;
+}
+.casino-neon-purple {
+  width: 350px; height: 350px; right: -100px; top: 55%;
+  background: radial-gradient(circle, #a21caf 0%, #6366f1 80%);
+  animation-delay: 2s;
+}
+.casino-neon-cyan {
+  width: 300px; height: 300px; left: 60%; bottom: -100px; transform: translateX(-50%);
+  background: radial-gradient(circle, #38bdf8 0%, #6366f1 80%);
+  animation-delay: 4s;
+}
+@keyframes casino-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-50px) scale(1.07); }
+}
+.casino-card {
+  background: rgba(28, 30, 58, 0.93);
+  border-radius: 2.2rem;
+  box-shadow: 0 10px 48px 0 #6366f1cc, 0 2px 12px 0 #38bdf866;
+  border: 2.5px solid rgba(99, 102, 241, 0.18);
+  backdrop-filter: blur(16px);
+  transition: box-shadow 0.3s;
+  margin-top: 2rem;
+  align-items: center;
+}
+.casino-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.casino-logo-text {
+  font-size: 2.7rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: #fff;
+  background: linear-gradient(90deg, #38bdf8 0%, #a21caf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 24px #6366f1aa;
+  text-transform: uppercase;
+  font-family: 'Orbitron', 'Montserrat', Arial, sans-serif;
+}
+.casino-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  background: linear-gradient(90deg, #6366f1 30%, #38bdf8 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  text-shadow: 0 2px 16px #6366f1aa;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+.casino-desc {
+  color: #c7d2fe;
+  font-size: 1.18rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  text-shadow: 0 1px 10px #6366f1cc;
+}
+.casino-gradient {
+  background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+.casino-bold {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.casino-highlight {
+  color: #38bdf8;
+  font-weight: 700;
+  text-shadow: 0 0 8px #3b82f6cc;
+}
+.casino-highlight-alt {
+  color: #a21caf;
+  font-weight: 700;
+  text-shadow: 0 0 8px #a21cafcc;
+}
+.casino-btn {
+  border: none;
+  border-radius: 1.4rem;
+  padding: 1.05rem 2.2rem;
+  font-weight: 800;
+  font-size: 1.18rem;
+  letter-spacing: 0.09em;
+  box-shadow: 0 0 28px #38bdf888, 0 2px 8px #6366f1aa;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+  outline: none;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  display: inline-block;
+}
+.casino-btn-main {
+  background: linear-gradient(90deg, #38bdf8 0%, #a21caf 100%);
+  color: #fff;
+}
+.casino-btn-main:hover {
+  background: linear-gradient(90deg, #a21caf 0%, #38bdf8 100%);
+  box-shadow: 0 0 40px #38bdf8cc, 0 2px 16px #6366f1ee;
+  transform: scale(1.05);
+  opacity: 0.97;
+}
+.casino-btn-alt {
+  background: linear-gradient(90deg, #6366f1 0%, #23235b 100%);
+  color: #fff;
+}
+.casino-btn-alt:hover {
+  background: linear-gradient(90deg, #23235b 0%, #6366f1 100%);
+  box-shadow: 0 0 32px #6366f1cc, 0 2px 12px #38bdf8ee;
+  transform: scale(1.04);
+  opacity: 0.97;
+}
+@media (max-width: 640px) {
+  .casino-card {
+    padding: 1.5rem 0.5rem;
+    border-radius: 1.1rem;
+  }
+  .casino-logo-text {
+    font-size: 1.5rem;
+  }
+  .casino-title {
+    font-size: 1.2rem;
+  }
+  .casino-btn {
+    font-size: 1rem;
+    padding: 0.7rem 1.1rem;
+  }
+}

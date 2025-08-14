@@ -1,0 +1,54 @@
+<div class="stake-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+  <!-- Neon Glow Circles Background -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <div class="neon-circle neon-blue"></div>
+    <div class="neon-circle neon-purple"></div>
+    <div class="neon-circle neon-pink"></div>
+  </div>
+  <!-- Glassmorphism Card -->
+  <div class="stake-card relative z-10 w-full max-w-xl p-10 flex flex-col items-center">
+    <h2 class="stake-title mb-8">Crear Partida</h2>
+    <form (ngSubmit)="crearPartida()" #formPartida="ngForm" class="w-full flex flex-col gap-8">
+      <div>
+        <label class="stake-label">Cantidad de colores</label>
+        <input
+          type="number"
+          min="2"
+          max="12"
+          [(ngModel)]="cantidadColores"
+          name="cantidadColores"
+          required
+          class="stake-input"
+        />
+      </div>
+      <div *ngIf="cantidadColores >= 2">
+        <label class="stake-label">Selecciona tus colores</label>
+        <div class="flex gap-4 items-center mb-4">
+          <input type="color" [(ngModel)]="colorActual" name="colorPicker" class="stake-color-picker" />
+          <button
+            type="button"
+            (click)="agregarColor()"
+            [disabled]="coloresPersonalizados.length >= cantidadColores"
+            class="stake-btn-glow"
+          >
+            Añadir
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <div *ngFor="let color of coloresPersonalizados; let i = index" class="relative group">
+            <div [style.background]="color.hex" class="stake-color-bubble"></div>
+            <button type="button" (click)="eliminarColor(i)" class="stake-remove-btn">×</button>
+          </div>
+        </div>
+      </div>
+      <button
+        type="submit"
+        [disabled]="!formPartida.form.valid || coloresPersonalizados.length !== cantidadColores"
+        class="stake-btn-primary mt-4"
+      >
+        Crear partida
+      </button>
+    </form>
+    <div *ngIf="mensaje" class="stake-message mt-6">{{ mensaje }}</div>
+  </div>
+</div>

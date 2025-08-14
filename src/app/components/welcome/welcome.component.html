@@ -1,0 +1,31 @@
+<div class="casino-bg flex items-center justify-center min-h-screen relative overflow-hidden">
+  <!-- Neon animated background -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <div class="casino-neon casino-neon-blue"></div>
+    <div class="casino-neon casino-neon-purple"></div>
+    <div class="casino-neon casino-neon-cyan"></div>
+  </div>
+  <!-- Main Card -->
+  <div class="casino-card relative z-10 max-w-2xl w-full px-8 py-14 flex flex-col items-center">
+    <div class="casino-logo mb-8">
+      <span class="casino-logo-text">S!MØN</span>
+    </div>
+    <h2 class="casino-title mb-4">Desafía tu mente en el casino digital</h2>
+    <p class="casino-desc mb-10">
+      ¿Listo para una experiencia <span class="casino-gradient casino-bold">única</span>?<br>
+      El clásico juego de memoria ahora con un <span class="casino-gradient">toque futurista</span>.<br>
+      <span class="casino-highlight">Personaliza</span> tu partida, <span class="casino-highlight-alt">invita amigos</span> y compite en tiempo real.<br>
+      ¡Demuestra quién tiene los mejores reflejos!
+    </p>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center mt-6 w-full">
+      <ng-container *ngIf="user; else guestLinks">
+        <a routerLink="/lobby" class="casino-btn casino-btn-main">Entrar al Lobby</a>
+        <a routerLink="/perfil" class="casino-btn casino-btn-alt">Mi Perfil</a>
+      </ng-container>
+      <ng-template #guestLinks>
+        <a routerLink="/registro" class="casino-btn casino-btn-main">Crear Cuenta</a>
+        <a routerLink="/login" class="casino-btn casino-btn-alt">Acceder</a>
+      </ng-template>
+    </div>
+  </div>
+</div>

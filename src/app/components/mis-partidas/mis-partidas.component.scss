@@ -1,0 +1,233 @@
+.casino-mis-bg {
+  background: linear-gradient(120deg, #181a2b 0%, #23235b 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.casino-mis-neon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  z-index: 1;
+  animation: casino-mis-float 12s ease-in-out infinite alternate;
+}
+
+.casino-mis-blue {
+  width: 420px;
+  height: 420px;
+  left: -120px;
+  top: 10%;
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 80%);
+  animation-delay: 0s;
+}
+
+.casino-mis-purple {
+  width: 320px;
+  height: 320px;
+  right: -90px;
+  top: 55%;
+  background: radial-gradient(circle, #a21caf 0%, #6366f1 80%);
+  animation-delay: 2s;
+}
+
+@keyframes casino-mis-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-40px) scale(1.06);
+  }
+}
+
+.casino-mis-card {
+  background: rgba(34, 34, 68, 0.93);
+  border-radius: 2.2rem;
+  box-shadow: 0 10px 48px 0 #6366f1cc, 0 2px 12px 0 #a21caf66;
+  border: 2.5px solid rgba(99, 102, 241, 0.18);
+  backdrop-filter: blur(16px);
+  transition: box-shadow 0.3s;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+.casino-mis-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  background: linear-gradient(90deg, #6366f1 30%, #38bdf8 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  text-shadow: 0 2px 24px #6366f1aa;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.casino-mis-btn {
+  background: linear-gradient(90deg, #38bdf8 0%, #a21caf 100%);
+  color: #fff;
+  border: none;
+  border-radius: 1.2rem;
+  padding: 0.7rem 2.2rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 24px #38bdf888, 0 2px 8px #6366f1aa;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+  outline: none;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  display: inline-block;
+}
+
+.casino-mis-btn:hover {
+  background: linear-gradient(90deg, #a21caf 0%, #38bdf8 100%);
+  box-shadow: 0 0 32px #a21cafcc, 0 2px 12px #38bdf8ee;
+  transform: scale(1.04);
+  opacity: 0.97;
+}
+
+.casino-mis-msg {
+  color: #f472b6;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 8px #6366f1cc;
+}
+
+.casino-mis-empty {
+  color: #a5b4fc;
+  font-size: 1.15rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 1.5rem;
+  text-shadow: 0 1px 8px #6366f1cc;
+}
+
+.casino-mis-invite {
+  color: #38bdf8;
+  font-weight: 700;
+  display: block;
+  margin-top: 0.5rem;
+  text-shadow: 0 0 8px #3b82f6cc;
+}
+
+.casino-mis-item {
+  background: rgba(60, 60, 120, 0.25);
+  border-radius: 1.1rem;
+  box-shadow: 0 2px 12px #6366f133;
+  padding: 1.1rem 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.casino-mis-item:hover {
+  background: rgba(99, 102, 241, 0.13);
+  box-shadow: 0 4px 24px #6366f1aa;
+}
+
+.casino-mis-id {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-right: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.casino-mis-state {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-right: 1rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 0.7rem;
+  text-shadow: 0 1px 6px #6366f1cc;
+  background: rgba(99, 102, 241, 0.09);
+  display: inline-block;
+}
+
+.casino-mis-state-jugando {
+  color: #fff;
+  background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+}
+
+.casino-mis-state-terminado {
+  color: #fff;
+  background: linear-gradient(90deg, #a21caf 0%, #6366f1 100%);
+}
+
+.casino-mis-colors {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.casino-mis-color-dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid #23235b;
+  box-shadow: 0 0 6px #6366f1aa;
+  display: inline-block;
+}
+
+.casino-mis-result {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 1.1rem;
+  border-radius: 1rem;
+  text-align: center;
+  margin-left: 0.5rem;
+  text-shadow: 0 1px 8px #6366f1cc;
+  background: rgba(99, 102, 241, 0.13);
+  display: inline-block;
+}
+
+.casino-mis-win {
+  color: #38d99e;
+  background: linear-gradient(90deg, #38d99e 0%, #6366f1 100%);
+  box-shadow: 0 0 12px #38d99e88;
+}
+
+.casino-mis-lose {
+  color: #f472b6;
+  background: linear-gradient(90deg, #f472b6 0%, #6366f1 100%);
+  box-shadow: 0 0 12px #f472b688;
+}
+
+.casino-mis-playing {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+  box-shadow: 0 0 8px #6366f1aa;
+  margin-left: 0.5rem;
+  text-shadow: 0 1px 6px #6366f1cc;
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .casino-mis-card {
+    padding: 1.2rem 0.5rem;
+    border-radius: 1.1rem;
+  }
+  .casino-mis-title {
+    font-size: 1.3rem;
+  }
+  .casino-mis-btn {
+    font-size: 1rem;
+    padding: 0.6rem 1.1rem;
+  }
+  .casino-mis-item {
+    padding: 0.7rem 0.7rem;
+    font-size: 0.98rem;
+  }
+}

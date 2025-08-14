@@ -1,0 +1,38 @@
+<div class="stake-reg-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+  <!-- Neon Circles Background -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <div class="stake-reg-neon stake-reg-blue"></div>
+    <div class="stake-reg-neon stake-reg-purple"></div>
+    <div class="stake-reg-neon stake-reg-pink"></div>
+  </div>
+  <!-- Registro Card -->
+  <div class="stake-reg-card relative z-10 w-full max-w-lg px-10 py-14 flex flex-col items-center">
+    <h2 class="stake-reg-title mb-8">Crea tu cuenta</h2>
+    <form (ngSubmit)="registrar()" #formRegistro="ngForm" class="w-full flex flex-col gap-7">
+      <div class="flex flex-col gap-2">
+        <label class="stake-reg-label">Nombre de usuario</label>
+        <input type="text" [(ngModel)]="name" name="name" required autocomplete="off"
+          class="stake-reg-input" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="stake-reg-label">Correo electrónico</label>
+        <input type="email" [(ngModel)]="email" name="email" required autocomplete="off"
+          class="stake-reg-input" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="stake-reg-label">Contraseña</label>
+        <input type="password" [(ngModel)]="password" name="password" required
+          class="stake-reg-input" />
+      </div>
+      <button type="submit" [disabled]="!formRegistro.form.valid"
+        class="stake-reg-btn mt-4">
+        ¡Registrarme!
+      </button>
+    </form>
+    <div *ngIf="mensaje" class="stake-reg-message mt-8">{{mensaje}}</div>
+    <div class="mt-8 text-center text-sm text-[#a5b4fc]">
+      ¿Ya tienes cuenta?
+      <button type="button" class="stake-reg-link" (click)="irLogin()">Inicia sesión aquí</button>
+    </div>
+  </div>
+</div>

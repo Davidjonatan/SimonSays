@@ -1,0 +1,264 @@
+.lobby-casino-bg {
+  background: linear-gradient(120deg, #181a2b 0%, #23235b 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.lobby-casino-neon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  z-index: 1;
+  animation: lobby-casino-float 12s ease-in-out infinite alternate;
+}
+
+.lobby-casino-blue {
+  width: 500px;
+  height: 500px;
+  left: -160px;
+  top: 8%;
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 80%);
+  animation-delay: 0s;
+}
+
+.lobby-casino-purple {
+  width: 350px;
+  height: 350px;
+  right: -100px;
+  top: 55%;
+  background: radial-gradient(circle, #a21caf 0%, #6366f1 80%);
+  animation-delay: 2s;
+}
+
+.lobby-casino-cyan {
+  width: 300px;
+  height: 300px;
+  left: 60%;
+  bottom: -100px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #38bdf8 0%, #6366f1 80%);
+  animation-delay: 4s;
+}
+
+@keyframes lobby-casino-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-50px) scale(1.07); }
+}
+
+.lobby-casino-card {
+  background: rgba(28, 30, 58, 0.93);
+  border-radius: 2.2rem;
+  box-shadow: 0 10px 48px 0 #6366f1cc, 0 2px 12px 0 #38bdf866;
+  border: 2.5px solid rgba(99, 102, 241, 0.18);
+  backdrop-filter: blur(16px);
+  transition: box-shadow 0.3s;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+/* --- resto de estilos igual que tu código actual --- */
+ .lobby-casino-bg {
+      background: linear-gradient(120deg, #181a2b 0%, #23235b 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .lobby-casino-neon {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+      z-index: 1;
+      animation: lobby-casino-float 12s ease-in-out infinite alternate;
+    }
+    .lobby-casino-blue {
+      width: 500px; height: 500px; left: -160px; top: 8%;
+      background: radial-gradient(circle, #3b82f6 0%, #1e40af 80%);
+      animation-delay: 0s;
+    }
+    .lobby-casino-purple {
+      width: 350px; height: 350px; right: -100px; top: 55%;
+      background: radial-gradient(circle, #a21caf 0%, #6366f1 80%);
+      animation-delay: 2s;
+    }
+    .lobby-casino-cyan {
+      width: 300px; height: 300px; left: 60%; bottom: -100px; transform: translateX(-50%);
+      background: radial-gradient(circle, #38bdf8 0%, #6366f1 80%);
+      animation-delay: 4s;
+    }
+    @keyframes lobby-casino-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-50px) scale(1.07); }
+    }
+    .lobby-casino-card {
+      background: rgba(28, 30, 58, 0.93);
+      border-radius: 2.2rem;
+      box-shadow: 0 10px 48px 0 #6366f1cc, 0 2px 12px 0 #38bdf866;
+      border: 2.5px solid rgba(99, 102, 241, 0.18);
+      backdrop-filter: blur(16px);
+      transition: box-shadow 0.3s;
+      margin-top: 2rem;
+      align-items: center;
+    }
+    .lobby-casino-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      background: linear-gradient(90deg, #6366f1 30%, #38bdf8 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      text-shadow: 0 2px 24px #6366f1aa;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .lobby-casino-msg {
+      color: #f472b6;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 1px 8px #6366f1cc;
+    }
+    .lobby-casino-empty {
+      color: #a5b4fc;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 1.5rem;
+      text-shadow: 0 1px 8px #6366f1cc;
+    }
+    .lobby-casino-invite {
+      color: #38bdf8;
+      font-weight: 700;
+      display: block;
+      margin-top: 0.5rem;
+      text-shadow: 0 0 8px #3b82f6cc;
+    }
+    .lobby-casino-item {
+      background: rgba(60, 60, 120, 0.25);
+      border-radius: 1.1rem;
+      box-shadow: 0 2px 12px #6366f133;
+      padding: 1.1rem 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      transition: box-shadow 0.2s, background 0.2s;
+    }
+    .lobby-casino-item:hover {
+      background: rgba(99, 102, 241, 0.13);
+      box-shadow: 0 4px 24px #6366f1aa;
+    }
+    .lobby-casino-id {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-right: 1rem;
+      letter-spacing: 0.04em;
+    }
+    .lobby-casino-players {
+      color: #a5b4fc;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-right: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .lobby-casino-colors {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .lobby-casino-color-dot {
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 50%;
+      border: 2px solid #23235b;
+      box-shadow: 0 0 6px #6366f1aa;
+      display: inline-block;
+    }
+    .lobby-casino-btn {
+      background: linear-gradient(90deg, #38bdf8 0%, #a21caf 100%);
+      color: #fff;
+      border: none;
+      border-radius: 1.2rem;
+      padding: 0.7rem 2.2rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 24px #38bdf888, 0 2px 8px #6366f1aa;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+      outline: none;
+      text-transform: uppercase;
+      margin-left: 1rem;
+      margin-top: 0.5rem;
+      text-align: center;
+      display: inline-block;
+    }
+    .lobby-casino-btn:hover {
+      background: linear-gradient(90deg, #a21caf 0%, #38bdf8 100%);
+      box-shadow: 0 0 32px #a21cafcc, 0 2px 12px #38bdf8ee;
+      transform: scale(1.04);
+      opacity: 0.97;
+    }
+    .lobby-casino-joined {
+      color: #22d3ee;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-left: 1rem;
+      text-shadow: 0 0 8px #38bdf8cc;
+    }
+    .lobby-casino-fab {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 20;
+      background: linear-gradient(90deg, #38bdf8 0%, #a21caf 100%);
+      color: #fff;
+      border: none;
+      border-radius: 2.5rem;
+      padding: 1.2rem 2.8rem;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      box-shadow: 0 0 32px #38bdf888, 0 2px 8px #6366f1aa;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+      outline: none;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .lobby-casino-fab:hover {
+      background: linear-gradient(90deg, #a21caf 0%, #38bdf8 100%);
+      box-shadow: 0 0 40px #a21cafcc, 0 2px 16px #38bdf8ee;
+      transform: scale(1.07);
+      opacity: 0.97;
+    }
+    @media (max-width: 640px) {
+      .lobby-casino-card {
+        padding: 1.5rem 0.5rem;
+        border-radius: 1.1rem;
+      }
+      .lobby-casino-title {
+        font-size: 1.5rem;
+      }
+      .lobby-casino-btn {
+        font-size: 1rem;
+        padding: 0.6rem 1.1rem;
+      }
+      .lobby-casino-item {
+        padding: 0.7rem 0.7rem;
+        font-size: 0.98rem;
+      }
+      .lobby-casino-fab {
+        padding: 0.8rem 1.3rem;
+        font-size: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+      }
+    }
+  

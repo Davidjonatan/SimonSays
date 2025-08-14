@@ -1,0 +1,201 @@
+/* Fondo gradiente animado tipo Stake */
+.stake-bg {
+  background: linear-gradient(120deg, #1a1a2e 0%, #23235b 100%);
+  min-height: 100vh;
+  position: relative;
+}
+.neon-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  z-index: 1;
+  animation: float 8s ease-in-out infinite alternate;
+}
+.neon-blue {
+  width: 400px;
+  height: 400px;
+  left: -120px;
+  top: 10%;
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 80%);
+  animation-delay: 0s;
+}
+.neon-purple {
+  width: 300px;
+  height: 300px;
+  right: -100px;
+  top: 40%;
+  background: radial-gradient(circle, #a21caf 0%, #6366f1 80%);
+  animation-delay: 2s;
+}
+.neon-pink {
+  width: 250px;
+  height: 250px;
+  left: 50%;
+  bottom: -80px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #f472b6 0%, #a21caf 80%);
+  animation-delay: 4s;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-40px) scale(1.05);
+  }
+}
+
+/* Glassmorphism Card */
+.stake-card {
+  background: rgba(34, 34, 68, 0.85);
+  border-radius: 2rem;
+  box-shadow: 0 8px 40px 0 rgba(80, 80, 200, 0.25), 0 1.5px 8px 0 #a21caf33;
+  border: 2px solid rgba(99, 102, 241, 0.25);
+  backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s;
+  &:hover {
+    box-shadow: 0 12px 60px 0 #6366f1cc, 0 2px 12px 0 #a21caf66;
+  }
+}
+
+/* Typography */
+.stake-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #6366f1 30%, #a21caf 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  text-shadow: 0 2px 16px #6366f1aa;
+  text-transform: uppercase;
+}
+.stake-label {
+  color: #c7d2fe;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+  letter-spacing: 0.04em;
+}
+
+/* Inputs */
+.stake-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  border: 2px solid #6366f1;
+  background: rgba(30, 27, 75, 0.7);
+  color: #fff;
+  font-size: 1.1rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px 0 #6366f133;
+  &:focus {
+    border-color: #a21caf;
+    box-shadow: 0 0 0 2px #a21caf55;
+  }
+}
+
+/* Color Picker */
+.stake-color-picker {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 3px solid #6366f1;
+  background: #23235b;
+  box-shadow: 0 0 12px #6366f1aa;
+  cursor: pointer;
+  transition: border 0.2s, box-shadow 0.2s;
+  &:focus {
+    border-color: #a21caf;
+    box-shadow: 0 0 0 3px #a21caf55;
+  }
+}
+
+/* Color Bubbles */
+.stake-color-bubble {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 3px solid #a21caf;
+  box-shadow: 0 0 16px #a21caf99, 0 0 4px #6366f1cc;
+  transition: transform 0.15s;
+  cursor: pointer;
+  &:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 24px #a21cafcc, 0 0 8px #6366f1ee;
+  }
+}
+.stake-remove-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #23235b;
+  color: #f472b6;
+  border: 2px solid #f472b6;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: background 0.2s, color 0.2s;
+  z-index: 2;
+  &:hover {
+    background: #f472b6;
+    color: #23235b;
+  }
+}
+
+/* Buttons */
+.stake-btn-glow {
+  background: linear-gradient(90deg, #6366f1 0%, #a21caf 100%);
+  color: #fff;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.7rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 0 16px #6366f1aa;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, opacity 0.2s;
+  outline: none;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+.stake-btn-primary {
+  background: linear-gradient(90deg, #a21caf 0%, #6366f1 100%);
+  color: #fff;
+  border: none;
+  border-radius: 1.5rem;
+  padding: 1rem 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 32px #a21caf88, 0 2px 8px #6366f1aa;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, opacity 0.2s;
+  outline: none;
+  text-transform: uppercase;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+/* Mensaje */
+.stake-message {
+  color: #a5b4fc;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 8px #6366f1cc;
+}

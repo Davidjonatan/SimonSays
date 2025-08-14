@@ -1,0 +1,49 @@
+<div class="lobby-casino-bg min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+  <!-- Neon/gradient background -->
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="lobby-casino-neon lobby-casino-blue"></div>
+    <div class="lobby-casino-neon lobby-casino-purple"></div>
+    <div class="lobby-casino-neon lobby-casino-cyan"></div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="lobby-casino-card relative z-10 w-full max-w-5xl px-10 py-16 flex flex-col items-center">
+    <h2 class="lobby-casino-title mb-10">Lobby de Salas</h2>
+    <div *ngIf="mensaje" class="lobby-casino-msg mb-6">{{ mensaje }}</div>
+
+    <div *ngIf="partidas.length === 0" class="lobby-casino-empty mt-8">
+      No hay salas activas.<br>
+      <span class="lobby-casino-invite">¡Sé el primero en crear una partida!</span>
+    </div>
+
+    <div *ngIf="partidas.length > 0" class="w-full flex flex-col gap-8">
+      <div *ngFor="let partida of partidas" class="lobby-casino-item flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-col md:flex-row md:items-center gap-3">
+          <span class="lobby-casino-id">Sala #{{ partida.id }}</span>
+          <span class="lobby-casino-players">
+            <span class="material-icons align-middle text-base mr-1">group</span>
+            {{ parseJugadores(partida.jugadores).length }} jugadores
+          </span>
+          <span class="lobby-casino-colors">
+            <ng-container *ngFor="let color of parseColores(partida.colores)">
+              <span class="lobby-casino-color-dot" [style.background]="getColorHex(color)"></span>
+            </ng-container>
+          </span>
+        </div>
+
+        <ng-container *ngIf="!yaEstaEnPartida(partida.jugadores)">
+          <button (click)="unirse(partida.id)" class="lobby-casino-btn">Unirse</button>
+        </ng-container>
+        <ng-container *ngIf="yaEstaEnPartida(partida.jugadores)">
+          <span class="lobby-casino-joined">Ya estás en esta sala</span>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAB crear partida -->
+  <button (click)="crearPartida()" class="lobby-casino-fab">
+    <span class="material-icons mr-2" style="font-size:2.2rem;">add_circle</span>
+    Nueva Sala
+  </button>
+</div>

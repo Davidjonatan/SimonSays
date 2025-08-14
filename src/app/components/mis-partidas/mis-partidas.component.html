@@ -1,0 +1,45 @@
+<div class="casino-mis-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+  <!-- Neon Background -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <div class="casino-mis-neon casino-mis-blue"></div>
+    <div class="casino-mis-neon casino-mis-purple"></div>
+  </div>
+  <div class="casino-mis-card relative z-10 w-full max-w-2xl px-8 py-12 flex flex-col items-center">
+    <h2 class="casino-mis-title mb-8">Historial de Partidas</h2>
+    <button (click)="cargarMisPartidas()" class="casino-mis-btn mb-7">Recargar</button>
+    <div *ngIf="mensaje" class="casino-mis-msg mb-6">{{mensaje}}</div>
+    <div *ngIf="partidas.length === 0" class="casino-mis-empty mt-4">
+      No has jugado ninguna partida aún.<br />
+      <span class="casino-mis-invite">¡Crea o únete a una sala y comienza a jugar!</span>
+    </div>
+    <div *ngIf="partidas.length > 0" class="w-full flex flex-col gap-5">
+      <div *ngFor="let partida of partidas" class="casino-mis-item flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="casino-mis-id">#{{partida.id}}</span>
+          <span
+            class="casino-mis-state"
+            [ngClass]="{
+              'casino-mis-state-jugando': partida.estado === 'jugando',
+              'casino-mis-state-terminado': partida.estado === 'terminado'
+            }"
+          >
+            {{ partida.estado === 'jugando' ? 'En progreso' : 'Finalizada' }}
+          </span>
+          <span class="casino-mis-colors">
+           <ng-container *ngFor="let color of parseColores(partida.colores, partida.estado === 'jugando')">
+          <span class="casino-mis-color-dot" [style.background]="color"></span>
+          </ng-container>
+          </span>
+        </div>
+        <div
+          *ngIf="partida.estado === 'terminado'"
+          class="casino-mis-result"
+          [ngClass]="{ 'casino-mis-win': partida.ganador === user_id, 'casino-mis-lose': partida.ganador !== user_id }"
+        >
+          {{ partida.ganador === user_id ? '¡Victoria!' : 'Derrota' }}
+        </div>
+        <div *ngIf="partida.estado === 'jugando'" class="casino-mis-playing">Jugando...</div>
+      </div>
+    </div>
+  </div>
+</div>

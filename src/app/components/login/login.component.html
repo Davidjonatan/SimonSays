@@ -1,0 +1,42 @@
+<div class="login-casino-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+  <!-- Neon/gradient background -->
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="login-casino-neon login-casino-blue"></div>
+    <div class="login-casino-neon login-casino-purple"></div>
+    <div class="login-casino-neon login-casino-cyan"></div>
+  </div>
+
+  <div class="login-casino-card relative z-10 w-full max-w-md px-10 py-14 flex flex-col items-center">
+    <div class="login-casino-logo mb-8">
+      <span class="login-casino-logo-text">SIMON DICE</span>
+    </div>
+
+    <h2 class="login-casino-title mb-6"></h2>
+
+    <form (ngSubmit)="login()" #formLogin="ngForm" class="w-full flex flex-col gap-7">
+      <div class="flex flex-col gap-2">
+        <label class="login-casino-label">Correo electrónico</label>
+        <input type="email" [(ngModel)]="email" name="email" required autocomplete="off"
+          class="login-casino-input" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label class="login-casino-label">Contraseña</label>
+        <input type="password" [(ngModel)]="password" name="password" required
+          class="login-casino-input" />
+      </div>
+
+      <button type="submit" [disabled]="!formLogin.form.valid"
+        class="login-casino-btn mt-4">
+        Ingresar
+      </button>
+    </form>
+
+    <div *ngIf="mensaje" class="login-casino-message mt-8">{{mensaje}}</div>
+
+    <div class="mt-8 text-center text-sm text-[#a5b4fc]">
+      ¿No tienes cuenta?
+      <button type="button" class="login-casino-link" (click)="irRegistro()">Regístrate aquí</button>
+    </div>
+  </div>
+</div>
